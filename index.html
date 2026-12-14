@@ -175,12 +175,12 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 0.86rem; font-weight: 700; color: var(--pine); }
-    input, textarea {
+    input, textarea, select {
       font-family: inherit; font-size: 0.96rem; padding: 12px 14px;
       border-radius: 12px; border: 1.5px solid #D5E2ED; background: #FFFFFF; color: var(--ink); width: 100%;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--crimson); box-shadow: 0 0 0 4px rgba(184, 17, 26, 0.08); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--crimson); box-shadow: 0 0 0 4px rgba(184, 17, 26, 0.08); }
 
     .participant-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; animation: rowPop 0.25s ease; }
     @keyframes rowPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
@@ -188,6 +188,38 @@
     .btn-remove { background: #FFF1F1; color: var(--crimson); border: 1px solid #FAD1D1; width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-weight: 700; flex-shrink: 0; transition: 0.15s; }
     .btn-remove:hover { background: var(--crimson); color: #fff; }
     .error-box { background: #FFF0F0; border: 1px solid #F5B7B7; color: var(--crimson-dark); padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; display: none; }
+
+    /* Exclusions Section */
+    .exclusions-box {
+      margin-top: 22px; padding: 18px; border-radius: 18px;
+      background: rgba(248, 251, 253, 0.9); border: 1.5px dashed rgba(201, 163, 78, 0.55);
+    }
+    .exclusions-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .exclusions-sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .exclusion-builder {
+      display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 650px) {
+      .exclusion-builder { grid-template-columns: 1fr; }
+    }
+    .excl-connector { font-size: 0.82rem; font-weight: 700; color: var(--crimson); text-align: center; padding: 0 4px; }
+    .both-ways-toggle {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem;
+      color: var(--pine); font-weight: 600; cursor: pointer; margin-bottom: 12px; user-select: none;
+    }
+    .both-ways-toggle input { width: auto; accent-color: var(--crimson); cursor: pointer; }
+    .exclusion-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .excl-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #FFF3F3; border: 1px solid #F3C4C6; color: var(--crimson-dark);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      animation: rowPop 0.2s ease;
+    }
+    .excl-chip button {
+      background: none; border: none; color: var(--crimson); font-weight: 800;
+      cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0 2px;
+    }
 
     .dash-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #E4EEF5; margin-bottom: 20px; }
     .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -295,7 +327,7 @@
         <div class="badge-pill">✨ Festive Gift Exchange</div>
         <h1 class="serif-title">Christmas<br>Gathering</h1>
         <p class="subtitle">
-          Organize a magical Secret Santa draw in seconds. Add your friends, generate private reveal links, and send each person their secret match straight on WhatsApp.
+          Organize a magical Secret Santa draw in seconds. Add your friends, set gift restrictions if needed, and send each person their private match straight on WhatsApp.
         </p>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
           <button type="button" id="btn-start-create" class="btn btn-crimson">🎅 Create Your Secret Santa</button>
@@ -303,7 +335,7 @@
         </div>
         <div class="steps-grid">
           <div class="step-item"><div class="step-num">1</div><h3>Add Your Group</h3><p>Enter your gathering name, budget, exchange date, and at least 3 participants.</p></div>
-          <div class="step-item"><div class="step-num">2</div><h3>Instant Secret Draw</h3><p>Our draw engine ensures everyone gets one random person and never themselves.</p></div>
+          <div class="step-item"><div class="step-num">2</div><h3>Smart Secret Draw</h3><p>Set who shouldn't buy for whom, and our engine draws valid matches for everyone.</p></div>
           <div class="step-item"><div class="step-num">3</div><h3>Share on WhatsApp</h3><p>Send each friend their unique private link. They tap to unwrap their match privately.</p></div>
         </div>
       </div>
@@ -323,12 +355,39 @@
           <div class="form-group"><label for="exchange-date">Gift Exchange Date (Optional)</label><input type="date" id="exchange-date" /></div>
           <div class="form-group full"><label for="group-notes">Notes or Gift Theme (Optional)</label><textarea id="group-notes" rows="2" placeholder="e.g. Bring wrapped gifts to dinner at 8 PM!"></textarea></div>
         </div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <label style="font-size:0.95rem;">Participants (Minimum 3) *</label>
           <span id="participant-count" style="font-size:0.82rem; color:var(--muted); font-weight:600;">3 participants</span>
         </div>
         <div id="participants-list"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:16px; padding-top:18px; border-top:1px solid #E4EEF5;">
+
+        <!-- Gift Restrictions / Excluded Pairs -->
+        <div class="exclusions-box">
+          <div class="exclusions-header">
+            <label style="font-size:0.92rem; margin:0;">🚫 Who Should NOT Buy For Whom? (Optional)</label>
+          </div>
+          <p class="exclusions-sub">
+            Pick two people so one doesn't draw the other — check <strong>Both ways</strong> if neither should buy for the other.
+          </p>
+          <div class="exclusion-builder">
+            <select id="excl-giver">
+              <option value="">Choose person...</option>
+            </select>
+            <span class="excl-connector">🚫 cannot gift</span>
+            <select id="excl-receiver">
+              <option value="">Choose person...</option>
+            </select>
+            <button type="button" id="btn-add-exclusion" class="btn btn-outline btn-sm">+ Add Rule</button>
+          </div>
+          <label class="both-ways-toggle">
+            <input type="checkbox" id="excl-both-ways" checked />
+            <span>Both ways (neither buys a gift for the other)</span>
+          </label>
+          <div id="exclusions-list" class="exclusion-tags"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:20px; padding-top:18px; border-top:1px solid #E4EEF5;">
           <button type="button" id="btn-add-participant" class="btn btn-outline btn-sm">+ Add Participant</button>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" id="btn-cancel-create" class="btn btn-outline btn-sm">Cancel</button>
@@ -400,6 +459,8 @@
       const STORAGE_KEY = 'christmas_gathering_secret_santa_v1';
       let currentGame = null;
       let peekMatches = false;
+      // Each rule: { giver: string, receiver: string, bothWays: boolean }
+      let excludedRules = [];
 
       function safeGetStorage(key) {
         try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -543,6 +604,95 @@
         if (resumeBtn) resumeBtn.classList.toggle('hidden', !saved);
       }
 
+      function getTypedParticipantNames() {
+        return Array.from(document.querySelectorAll('#participants-list .p-name-input'))
+          .map(function (inp) { return inp.value.trim(); })
+          .filter(function (n) { return n.length > 0; });
+      }
+
+      function syncExclusionDropdowns() {
+        const names = getTypedParticipantNames();
+        const giverSel = document.getElementById('excl-giver');
+        const recSel = document.getElementById('excl-receiver');
+        if (!giverSel || !recSel) return;
+
+        const prevG = giverSel.value;
+        const prevR = recSel.value;
+
+        function fillSelect(sel, prevVal) {
+          sel.innerHTML = '<option value="">Choose person...</option>';
+          names.forEach(function (name) {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            if (name === prevVal) opt.selected = true;
+            sel.appendChild(opt);
+          });
+        }
+        fillSelect(giverSel, prevG);
+        fillSelect(recSel, prevR);
+      }
+
+      function renderExclusionTags() {
+        const wrap = document.getElementById('exclusions-list');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        excludedRules.forEach(function (rule, idx) {
+          const chip = document.createElement('div');
+          chip.className = 'excl-chip';
+          const arrow = rule.bothWays ? ' ↔ ' : ' ✕ ';
+          const labelText = rule.bothWays
+            ? rule.giver + arrow + rule.receiver + ' (no gift either way)'
+            : rule.giver + ' cannot gift ' + rule.receiver;
+          const span = document.createElement('span');
+          span.textContent = labelText;
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Remove rule';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', function () {
+            excludedRules.splice(idx, 1);
+            renderExclusionTags();
+          });
+          chip.appendChild(span);
+          chip.appendChild(delBtn);
+          wrap.appendChild(chip);
+        });
+      }
+
+      function addExclusionRule() {
+        const errBox = document.getElementById('form-error');
+        errBox.style.display = 'none';
+        const giverSel = document.getElementById('excl-giver');
+        const recSel = document.getElementById('excl-receiver');
+        const bothWays = document.getElementById('excl-both-ways').checked;
+        const g = giverSel.value;
+        const r = recSel.value;
+
+        if (!g || !r) {
+          errBox.textContent = 'Please select both people for the restriction rule.';
+          errBox.style.display = 'block';
+          return;
+        }
+        if (g.toLowerCase() === r.toLowerCase()) {
+          errBox.textContent = 'Someone already cannot draw themselves — pick two different people.';
+          errBox.style.display = 'block';
+          return;
+        }
+        const exists = excludedRules.some(function (item) {
+          return (item.giver === g && item.receiver === r) ||
+            (bothWays && item.giver === r && item.receiver === g);
+        });
+        if (exists) {
+          showToast('This restriction is already added.');
+          return;
+        }
+        excludedRules.push({ giver: g, receiver: r, bothWays: bothWays });
+        renderExclusionTags();
+        giverSel.value = '';
+        recSel.value = '';
+      }
+
       function updateParticipantIndices() {
         const rows = document.querySelectorAll('#participants-list .participant-row');
         rows.forEach(function (row, idx) {
@@ -551,6 +701,7 @@
         });
         const countEl = document.getElementById('participant-count');
         if (countEl) countEl.textContent = rows.length + ' participants';
+        syncExclusionDropdowns();
       }
 
       function addParticipantInput(val) {
@@ -565,6 +716,7 @@
         input.className = 'p-name-input';
         input.placeholder = 'Participant name';
         input.value = typeof val === 'string' ? val : '';
+        input.addEventListener('input', syncExclusionDropdowns);
         const rem = document.createElement('button');
         rem.type = 'button';
         rem.className = 'btn-remove';
@@ -586,27 +738,63 @@
         const list = document.getElementById('participants-list');
         if (list && list.children.length === 0) {
           addParticipantInput(); addParticipantInput(); addParticipantInput();
+        } else {
+          syncExclusionDropdowns();
         }
+        renderExclusionTags();
         window.scrollTo(0, 0);
       }
 
-      function generateSecretSantaPairs(names) {
+      function isPairForbidden(giver, receiver, rules) {
+        if (giver === receiver) return true;
+        return rules.some(function (rule) {
+          if (rule.giver === giver && rule.receiver === receiver) return true;
+          if (rule.bothWays && rule.giver === receiver && rule.receiver === giver) return true;
+          return false;
+        });
+      }
+
+      // Backtracking solver so exclusions are strictly honored whenever a valid permutation exists
+      function generateSecretSantaPairs(names, rules) {
         const n = names.length;
-        let receivers = names.slice();
-        let valid = false, attempts = 0;
-        while (!valid && attempts < 500) {
-          attempts++;
-          for (let i = n - 1; i > 0; i--) {
+        const activeRules = (rules || []).filter(function (r) {
+          return names.indexOf(r.giver) !== -1 && names.indexOf(r.receiver) !== -1;
+        });
+
+        for (let attempt = 0; attempt < 250; attempt++) {
+          const order = names.slice();
+          for (let i = order.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            const tmp = receivers[i]; receivers[i] = receivers[j]; receivers[j] = tmp;
+            const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
           }
-          valid = names.every(function (g, idx) { return g !== receivers[idx]; });
+          const used = {};
+          const assigned = new Array(n);
+
+          function backtrack(idx) {
+            if (idx === n) return true;
+            const giver = order[idx];
+            const candidates = names.slice();
+            for (let k = candidates.length - 1; k > 0; k--) {
+              const m = Math.floor(Math.random() * (k + 1));
+              const t = candidates[k]; candidates[k] = candidates[m]; candidates[m] = t;
+            }
+            for (let c = 0; c < candidates.length; c++) {
+              const rec = candidates[c];
+              if (!used[rec] && !isPairForbidden(giver, rec, activeRules)) {
+                used[rec] = true;
+                assigned[idx] = { giver: giver, receiver: rec };
+                if (backtrack(idx + 1)) return true;
+                delete used[rec];
+              }
+            }
+            return false;
+          }
+
+          if (backtrack(0)) {
+            return assigned;
+          }
         }
-        if (!valid) {
-          const shuffled = names.slice().sort(function () { return Math.random() - 0.5; });
-          return shuffled.map(function (g, idx) { return { giver: g, receiver: shuffled[(idx + 1) % n] }; });
-        }
-        return names.map(function (g, idx) { return { giver: g, receiver: receivers[idx] }; });
+        return null;
       }
 
       function buildWhatsAppMessage(item) {
@@ -631,6 +819,9 @@
         metaDiv.innerHTML = '<span class="chip">👥 ' + currentGame.assignments.length + ' Participants</span>';
         if (currentGame.budget) metaDiv.innerHTML += '<span class="chip">💰 Budget: ' + escapeHtml(currentGame.budget) + '</span>';
         if (currentGame.date) metaDiv.innerHTML += '<span class="chip">📅 ' + escapeHtml(currentGame.date) + '</span>';
+        if (currentGame.exclusionsCount > 0) {
+          metaDiv.innerHTML += '<span class="chip">🚫 ' + currentGame.exclusionsCount + ' Restriction(s) Applied</span>';
+        }
 
         const listDiv = document.getElementById('dashboard-list');
         listDiv.innerHTML = '';
@@ -684,7 +875,22 @@
           errBox.style.display = 'block'; return;
         }
 
-        currentGame = { groupName: groupName, organizerName: organizerName, budget: budget, date: date, notes: notes, assignments: generateSecretSantaPairs(rawNames) };
+        const pairs = generateSecretSantaPairs(rawNames, excludedRules);
+        if (!pairs) {
+          errBox.textContent = 'Too many gift restrictions for this group size — no valid draw is possible. Try removing one rule.';
+          errBox.style.display = 'block';
+          return;
+        }
+
+        currentGame = {
+          groupName: groupName,
+          organizerName: organizerName,
+          budget: budget,
+          date: date,
+          notes: notes,
+          exclusionsCount: excludedRules.length,
+          assignments: pairs
+        };
         safeSetStorage(STORAGE_KEY, JSON.stringify(currentGame));
         peekMatches = false;
         renderDashboard();
@@ -723,6 +929,9 @@
           }
           case 'btn-add-participant':
             addParticipantInput();
+            break;
+          case 'btn-add-exclusion':
+            addExclusionRule();
             break;
           case 'btn-cancel-create':
             showHome();
